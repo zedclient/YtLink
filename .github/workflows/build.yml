@@ -6,13 +6,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: mvn -B clean package
+      - name: Build (with retries)
+        run: |
+          for i in 1 2 3 4; do
+            mvn -B -Dmaven.wagon.http.retryHandler.count=5 clean package && exit 0
+            echo "Attempt $i failed, waiting 60s..."
+            sleep 60
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: YtLive-jar
