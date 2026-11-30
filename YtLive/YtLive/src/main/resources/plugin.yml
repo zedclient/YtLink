@@ -1,0 +1,34 @@
+name: YtLive
+version: 1.2.0
+main: dev.ytlive.YtLivePlugin
+api-version: '1.21'
+description: Premium in-game live announcements for YouTubers.
+commands:
+  ytlive:
+    description: YtLive command
+    usage: /ytlive help
+permissions:
+  ytlive.admin:
+    description: All YtLive permissions
+    default: op
+    children:
+      ytlive.status: true
+      ytlive.reload: true
+      ytlive.check: true
+      ytlive.test: true
+      ytlive.manage: true
+  ytlive.status:
+    description: help, status, list
+    default: op
+  ytlive.reload:
+    description: /ytlive reload
+    default: op
+  ytlive.check:
+    description: /ytlive check and /ytlive apitest
+    default: op
+  ytlive.test:
+    description: /ytlive test
+    default: op
+  ytlive.manage:
+    description: /ytlive add and /ytlive remove
+    default: op

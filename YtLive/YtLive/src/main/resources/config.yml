@@ -1,0 +1,61 @@
+# YouTube Data API v3 key (Google Cloud Console -> enable "YouTube Data API v3" -> create API key)
+api-key: "PASTE_YOUR_KEY_HERE"
+
+# Check interval in seconds (minimum 60)
+poll-interval-seconds: 180
+
+# If a streamer is already live when the server starts, announce them once?
+announce-already-live-on-start: true
+
+# Minecraft name : YouTube channel ID (starts with UC, 24 characters)
+streamers:
+  Steve: "UCxxxxxxxxxxxxxxxxxxxxxx"
+
+# Convert dynamic text (name / video title) to small caps like: ꜱᴛᴇᴠᴇ
+small-caps:
+  player-name: true
+  video-title: false
+
+# Commands run automatically by the console when a stream starts.
+#   %player%   streamer's Minecraft name
+#   %url%      stream link
+#   %video_id% YouTube video id
+#   %title%    stream title (sanitized: letters, numbers and basic punctuation only)
+commands:
+  on-live: []
+  # on-live:
+  #   - "give %player% diamond 1"
+  #   - "lp user %player% parent addtemp live 4h"
+  # Runs once for every online player. Extra placeholder: %viewer%
+  per-viewer: []
+  # per-viewer:
+  #   - "effect give %viewer% minecraft:glowing 10 0 true"
+
+# Typewriter title shown on every player's screen
+animation:
+  enabled: true
+  title: "● ʟɪᴠᴇ ɴᴏᴡ ●"
+  subtitle: "{player} ɪs sᴛʀᴇᴀᴍɪɴɢ ✦ ʟɪɴᴋ ɪɴ ᴄʜᴀᴛ"
+  title-gradient: ["#ff0033", "#ff9500", "#ffe600"]
+  subtitle-gradient: ["#00e5ff", "#7b61ff", "#ff4de1"]
+  ticks-per-char: 2
+  hold-ticks: 70
+  fade-out-ticks: 15
+  # Sound names as in /playsound. Leave "" to disable.
+  type-sound: "block.note_block.hat"
+  done-sound: "ui.toast.challenge_complete"
+
+# Chat broadcast (MiniMessage). Placeholders: <player> <title> <url>
+chat-enabled: true
+chat-message:
+  - ""
+  - "<gradient:#ff0033:#ff9500:#ffe600>▬▬▬▬▬▬▬▬▬▬ ✦ ʟɪᴠᴇ ɴᴏᴡ ✦ ▬▬▬▬▬▬▬▬▬▬</gradient>"
+  - ""
+  - " <red>●</red> <gradient:#00e5ff:#7b61ff:#ff4de1><bold><player></bold></gradient> <gray>ɪs sᴛʀᴇᴀᴍɪɴɢ ᴏɴ</gray> <gradient:#ff0033:#ff6a6a>ʏᴏᴜᴛᴜʙᴇ</gradient>"
+  - " <dark_gray>✎</dark_gray> <white><title></white>"
+  - " <dark_gray>➜</dark_gray> <click:open_url:'<url>'><hover:show_text:'<gray>ᴄʟɪᴄᴋ ᴛᴏ ᴏᴘᴇɴ ᴛʜᴇ sᴛʀᴇᴀᴍ</gray>'><gradient:#00ffa3:#03e1ff:#7b61ff><underlined><url></underlined></gradient></hover></click>"
+  - ""
+  - " <click:open_url:'<url>'><hover:show_text:'<gray>ᴄʟɪᴄᴋ ᴛᴏ ᴡᴀᴛᴄʜ</gray>'><gradient:#ff0033:#ff9500><bold>[ ▶ ᴡᴀᴛᴄʜ ʟɪᴠᴇ ]</bold></gradient></hover></click>"
+  - ""
+  - "<gradient:#ff0033:#ff9500:#ffe600>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬</gradient>"
+  - ""
